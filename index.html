@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <title>MKOS 0.1</title>
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="device" aria-label="MKOS 0.1 virtuelles Gerät" role="application">
+    <div class="device-frame"></div>
+    <div id="wallpaper" aria-hidden="true"></div>
+
+    <!-- Status Bar -->
+    <header id="statusbar" aria-label="Statusleiste">
+      <div class="left">
+        <span class="pill">9:41</span>
+      </div>
+      <div class="center notch">
+        <span class="camera-dot" aria-hidden="true"></span>
+      </div>
+      <div class="right">
+        <span class="icon" title="Signal">▮▮▮</span>
+        <span class="icon" title="WLAN">◌◍◎</span>
+        <span class="battery" title="Akku"><span class="level"></span></span>
+      </div>
+    </header>
+
+    <!-- Lock Screen -->
+    <section id="lockscreen" aria-label="Sperrbildschirm">
+      <div class="clock">
+        <div class="time" id="lockTime">--:--</div>
+        <div class="date" id="lockDate">--</div>
+      </div>
+      <div class="lock-hints">
+        <div class="hint">Nach oben wischen zum Entsperren</div>
+        <div class="camera" role="button" aria-label="Kamera öffnen">📷</div>
+        <div class="flash" role="button" aria-label="Taschenlampe">🔦</div>
+      </div>
+      <div class="bottom-handle" aria-hidden="true"></div>
+    </section>
+
+    <!-- Home Screen -->
+    <main id="homescreen" aria-label="Startbildschirm" aria-live="polite">
+      <div id="page-indicators" aria-hidden="true"></div>
+      <ul id="app-grid" class="grid" role="list">
+        <!-- Apps werden dynamisch aus JS geladen -->
+      </ul>
+      <div id="dock" role="toolbar" aria-label="Dock">
+        <button class="dock-btn" data-app="phone" aria-label="Telefon">📞</button>
+        <button class="dock-btn" data-app="messages" aria-label="Nachrichten">💬</button>
+        <button class="dock-btn" data-app="browser" aria-label="Browser">🌐</button>
+        <button class="dock-btn" data-app="music" aria-label="Musik">🎵</button>
+      </div>
+    </main>
+
+    <!-- App View / App Switcher -->
+    <section id="app-shell" aria-label="App">
+      <div id="app-header">
+        <button id="btnBackHome" class="chip" aria-label="Zum Home">⌄</button>
+        <div id="app-title">App</div>
+        <button id="btnSwitcher" class="chip" aria-label="Multitasking">≡</button>
+      </div>
+      <div id="app-content" tabindex="0">
+        <!-- App-Inhalt hier -->
+      </div>
+    </section>
+
+    <section id="switcher" aria-label="App-Umschalter">
+      <ul id="switcher-list" role="list"></ul>
+      <div class="bottom-handle"></div>
+    </section>
+
+    <!-- Control Center -->
+    <aside id="control-center" aria-label="Kontrollzentrum" aria-hidden="true">
+      <div class="grabber"></div>
+      <div class="controls">
+        <div class="tile toggle" data-toggle="airplane" aria-pressed="false" role="button">✈️<br><span>Flugmodus</span></div>
+        <div class="tile toggle" data-toggle="wifi" aria-pressed="true" role="button">📶<br><span>WLAN</span></div>
+        <div class="tile toggle" data-toggle="bt" aria-pressed="false" role="button">🟦<br><span>Bluetooth</span></div>
+        <div class="tile toggle" data-toggle="focus" aria-pressed="false" role="button">🌙<br><span>Fokus</span></div>
+
+        <label class="tile slider">
+          <span>Helligkeit</span>
+          <input id="brightness" type="range" min="30" max="100" value="80" aria-label="Helligkeit">
+        </label>
+        <label class="tile slider">
+          <span>Lautstärke</span>
+          <input id="volume" type="range" min="0" max="100" value="50" aria-label="Lautstärke">
+        </label>
+        <div class="tile" role="button" id="toggleTheme">🌓<br><span>Dark/Light</span></div>
+        <div class="tile" role="button" id="btnSettings">⚙️<br><span>Einstellungen</span></div>
+      </div>
+    </aside>
+
+    <!-- Notification Center -->
+    <aside id="noti-center" aria-label="Mitteilungszentrale" aria-hidden="true">
+      <div class="grabber"></div>
+      <ul id="noti-list" role="list">
+      </ul>
+    </aside>
+
+    <!-- Settings Modal -->
+    <dialog id="settings" aria-label="Einstellungen">
+      <form method="dialog">
+        <header class="dialog-header">
+          <h3>Einstellungen</h3>
+          <button value="close" class="chip">Schließen</button>
+        </header>
+        <div class="dialog-body">
+          <label class="row">
+            <span>Hintergrund (Gradient)</span>
+            <input id="wpGradient" type="color" value="#0ea5e9">
+          </label>
+          <label class="row">
+            <span>Akzentfarbe</span>
+            <input id="accent" type="color" value="#7c3aed">
+          </label>
+          <label class="row">
+            <span>Rundung</span>
+            <input id="radius" type="range" min="8" max="32" value="20">
+          </label>
+          <label class="row">
+            <span>Animationen</span>
+            <input id="reduceMotion" type="checkbox">
+          </label>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Gestures overlay (for instructions) -->
+    <div id="gestures">
+      <div class="tip top">Vom oberen Rand ziehen: Mitteilungen</div>
+      <div class="tip tr">Von oben rechts ziehen: Kontrollzentrum</div>
+      <div class="tip bottom">Vom unteren Rand hoch: Home</div>
+    </div>
+
+    <footer id="home-indicator" aria-hidden="true"></footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
